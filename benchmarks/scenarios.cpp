@@ -65,6 +65,23 @@ Order takeRandom(Random& random, std::vector<Order>& orders) {
     return taken;
 }
 
+Operation insertOperation(const Order& order) {
+    return {.action = Action::Insert, .order = order, .depthChange = 1};
+}
+
+Operation cancelOperation(const Order& order) {
+    return {.action = Action::Cancel, .order = order, .depthChange = -1};
+}
+
+// For an order that is completely filled and completely fills `fills` resting orders.
+Operation matchOperation(const Order& order, std::size_t fills) {
+    return {.action = Action::Match,
+            .order = order,
+            .depthChange = -static_cast<std::ptrdiff_t>(fills),
+            .expectedFills = fills,
+            .expectedQuantity = order.getInitialQuantity()};
+}
+
 struct NewLevel {
     Side side;
     std::size_t level;
@@ -88,7 +105,8 @@ std::vector<NewLevel> shuffledNewLevels(Random& random, std::size_t count) {
 // --------------------------------------------------
 
 Order Scenario::makeOrder(Side side, Price price, Quantity quantity) {
-    return Order{OrderType::Limit, TimeInForce::GTC, nextId_++, side, price, quantity};
+    return Order{OrderType::Limit, TimeInForce::GTC, orderId(nextOrderNumber_++, shape_.ids),
+                 side, price, quantity};
 }
 
 void Scenario::addResting(const Order& order) {
@@ -143,13 +161,13 @@ void Scenario::replaceFilledOrders(const std::vector<Operation>& operations,
 
 void InsertScenario::buildBook() {
     clearBook();
-    addRestingOrders(depth(), {0, levelsPerSide(depth())}, {1, 100});
+    addRestingOrders(depth(), {0, levels()}, {1, 100});
 }
 
 std::vector<Operation> InsertScenario::nextBatch() {
-    const std::size_t levels = levelsPerSide(depth());
     const std::size_t newLevelCount = batchSize() / 10;
-    const std::vector<NewLevel> newLevels = shuffledNewLevels(random_, levels);
+    const std::vector<NewLevel> newLevels = shuffledNewLevels(random_, levels());
+    require(newLevelCount <= newLevels.size(), "the book has too few levels for this batch");
 
     std::vector<Operation> operations;
     operations.reserve(batchSize());
@@ -158,11 +176,11 @@ std::vector<Operation> InsertScenario::nextBatch() {
         if (i < newLevelCount) {
             const auto [side, level] = newLevels[i];
             const Price price = priceBetweenLevels(side, level);
-            operations.push_back({Action::Insert, makeOrder(side, price, quantity)});
+            operations.push_back(insertOperation(makeOrder(side, price, quantity)));
         } else {
             const Side side = randomSide(random_);
-            const Price price = regularPrice(side, randomLevel(random_, levels));
-            operations.push_back({Action::Insert, makeOrder(side, price, quantity)});
+            const Price price = regularPrice(side, randomLevel(random_, levels()));
+            operations.push_back(insertOperation(makeOrder(side, price, quantity)));
         }
     }
     shuffle(random_, operations);
@@ -183,7 +201,7 @@ void InsertScenario::restoreBook(const std::vector<Operation>& operations,
 
 void CancelScenario::buildBook() {
     clearBook();
-    live_ = addRestingOrders(depth(), {0, levelsPerSide(depth())}, {1, 100});
+    live_ = addRestingOrders(depth(), {0, levels()}, {1, 100});
     ageBook(live_);
 }
 
@@ -191,7 +209,7 @@ std::vector<Operation> CancelScenario::nextBatch() {
     std::vector<Operation> operations;
     operations.reserve(batchSize());
     for (std::size_t i = 0; i < batchSize(); ++i) {
-        operations.push_back({Action::Cancel, takeRandom(random_, live_)});
+        operations.push_back(cancelOperation(takeRandom(random_, live_)));
     }
     return operations;
 }
@@ -210,7 +228,7 @@ void CancelScenario::restoreBook(const std::vector<Operation>& operations,
 
 void SingleFillScenario::buildBook() {
     clearBook();
-    addRestingOrders(depth(), {0, levelsPerSide(depth())}, {lot, lot});
+    addRestingOrders(depth(), {0, levels()}, {lot, lot});
 }
 
 std::vector<Operation> SingleFillScenario::nextBatch() {
@@ -218,7 +236,7 @@ std::vector<Operation> SingleFillScenario::nextBatch() {
     operations.reserve(batchSize());
     for (std::size_t i = 0; i < batchSize(); ++i) {
         const Side side = alternate(nextSide_);
-        operations.push_back({Action::Match, makeOrder(side, crossingPrice(side), lot), 1});
+        operations.push_back(matchOperation(makeOrder(side, crossingPrice(side), lot), 1));
     }
     return operations;
 }
@@ -251,7 +269,7 @@ void SweepScenario::buildBook() {
             }
         }
     }
-    addRestingOrders(depth() - book().getOrderCount(), {thinLevels, levelsPerSide(depth())},
+    addRestingOrders(depth() - book().getOrderCount(), {thinLevels, levels()},
                      {lot, lot});
 }
 
@@ -262,7 +280,7 @@ std::vector<Operation> SweepScenario::nextBatch() {
         const Side side = alternate(nextSide_);
         const Quantity quantity = lot * static_cast<Quantity>(fillsPerSweep);
         operations.push_back(
-            {Action::Match, makeOrder(side, crossingPrice(side), quantity), fillsPerSweep});
+            matchOperation(makeOrder(side, crossingPrice(side), quantity), fillsPerSweep));
     }
     return operations;
 }
@@ -273,6 +291,60 @@ void SweepScenario::restoreBook(const std::vector<Operation>& operations,
 }
 
 // --------------------------------------------------
+// Matching: partial fills
+// --------------------------------------------------
+
+void PartialRestingFillScenario::buildBook() {
+    clearBook();
+    // Far more than all orders together can take before the book is replaced.
+    constexpr Quantity huge = 1'000'000'000;
+    addRestingOrders(depth(), {0, levels()}, {huge, huge});
+}
+
+std::vector<Operation> PartialRestingFillScenario::nextBatch() {
+    std::vector<Operation> operations;
+    operations.reserve(batchSize());
+    for (std::size_t i = 0; i < batchSize(); ++i) {
+        const Side side = alternate(nextSide_);
+        operations.push_back({.action = Action::Match,
+                              .order = makeOrder(side, crossingPrice(side), lot),
+                              .depthChange = 0,  // the resting order stays
+                              .expectedFills = 1,
+                              .expectedQuantity = lot});
+    }
+    return operations;
+}
+
+// Nothing to do: no order leaves the book.
+void PartialRestingFillScenario::restoreBook(const std::vector<Operation>&,
+                                             const std::vector<OperationResult>&) {}
+
+void PartialIncomingFillScenario::buildBook() {
+    clearBook();
+    nextSide_ = 0;  // the first order is a buy, so start with a sell order at level 0
+    addResting(makeOrder(Side::Sell, regularPrice(Side::Sell, 0), lot));
+    addRestingOrders(depth() - 1, {1, levels()}, {1, 100});
+}
+
+std::vector<Operation> PartialIncomingFillScenario::nextBatch() {
+    const Price price = regularPrice(Side::Sell, 0);
+    std::vector<Operation> operations;
+    operations.reserve(batchSize());
+    for (std::size_t i = 0; i < batchSize(); ++i) {
+        operations.push_back({.action = Action::Match,
+                              .order = makeOrder(alternate(nextSide_), price, 2 * lot),
+                              .depthChange = 0,  // one order leaves, the remainder rests
+                              .expectedFills = 1,
+                              .expectedQuantity = lot});
+    }
+    return operations;
+}
+
+// Nothing to do: every order replaces the one that it filled.
+void PartialIncomingFillScenario::restoreBook(const std::vector<Operation>&,
+                                              const std::vector<OperationResult>&) {}
+
+// --------------------------------------------------
 // Mixed
 // --------------------------------------------------
 
@@ -281,7 +353,7 @@ void MixedScenario::buildBook() {
     // Enough for a batch in which every match comes before every refill.
     const std::size_t bestLevelOrders = 2 * std::max<std::size_t>(5, batchSize() / 10);
     addRestingOrders(bestLevelOrders, {0, 1}, {lot, lot});
-    deepOrders_ = addRestingOrders(depth() - bestLevelOrders, {1, levelsPerSide(depth())},
+    deepOrders_ = addRestingOrders(depth() - bestLevelOrders, {1, levels()},
                                    {1, 100});
     ageBook(deepOrders_);
 }
@@ -313,26 +385,26 @@ Operation MixedScenario::prepare(Step step) {
         case Step::DeepInsert:
             return prepareDeepInsert();
         case Step::Cancel:
-            return {Action::Cancel, takeRandom(random_, deepOrders_)};
+            return cancelOperation(takeRandom(random_, deepOrders_));
         case Step::BestLevelInsert: {
             // Matches alternate between buys and sells. So do the refills, but on the
             // other side: a buy order takes a resting sell order.
             const Side side = opposite(alternate(nextInsertSide_));
-            return {Action::Insert, makeOrder(side, regularPrice(side, 0), lot)};
+            return insertOperation(makeOrder(side, regularPrice(side, 0), lot));
         }
         case Step::Match:
             break;
     }
     const Side side = alternate(nextMatchSide_);
-    return {Action::Match, makeOrder(side, regularPrice(opposite(side), 0), lot), 1};
+    return matchOperation(makeOrder(side, regularPrice(opposite(side), 0), lot), 1);
 }
 
 Operation MixedScenario::prepareDeepInsert() {
     const Side side = randomSide(random_);
-    const std::size_t level = 1 + randomLevel(random_, levelsPerSide(depth()));
+    const std::size_t level = 1 + randomLevel(random_, levels());
     const Quantity quantity = randomQuantity(random_, 1, 100);
     deepOrders_.push_back(makeOrder(side, regularPrice(side, level), quantity));
-    return {Action::Insert, deepOrders_.back()};
+    return insertOperation(deepOrders_.back());
 }
 
 // Nothing to do: every batch adds as many orders as it removes.

@@ -36,18 +36,21 @@ std::size_t snapshotSamples(std::size_t depth) {
     return 300;                           // enough for p95, not for p99
 }
 
-void reportCommon(benchmark::State& state, std::size_t depth, std::size_t snapshots) {
+void reportCommon(benchmark::State& state, BookShape shape, std::size_t snapshots) {
+    const std::size_t depth = shape.orders;
     state.SetItemsProcessed(static_cast<std::int64_t>(snapshots));
     state.counters["orders_copied_per_second"] = benchmark::Counter(
         static_cast<double>(snapshots * depth), benchmark::Counter::kIsRate);
+    state.counters["levels_per_side"] = static_cast<double>(shape.levelsPerSide);
     // The book does not change here.
     state.counters["depth_target"] = static_cast<double>(depth);
     state.counters["depth_min"] = static_cast<double>(depth);
     state.counters["depth_max"] = static_cast<double>(depth);
 }
 
-void measureThroughput(benchmark::State& state, std::size_t depth) {
-    InsertScenario scenario{depth};  // only used for its book
+void measureThroughput(benchmark::State& state, BookShape shape) {
+    const std::size_t depth = shape.orders;
+    InsertScenario scenario{shape};  // only used for its book
     scenario.buildBook();
     const tradeflow::OrderBook& book = scenario.book();
 
@@ -72,13 +75,14 @@ void measureThroughput(benchmark::State& state, std::size_t depth) {
             checkSnapshot(snapshot, depth);
         }
     }
-    reportCommon(state, depth, taken);
+    reportCommon(state, shape, taken);
     state.counters["batch_size"] = static_cast<double>(snapshotsPerIteration(depth));
     state.counters["ns_per_op"] = static_cast<double>(totalTime) / static_cast<double>(taken);
 }
 
-void measureLatency(benchmark::State& state, std::size_t depth) {
-    InsertScenario scenario{depth};
+void measureLatency(benchmark::State& state, BookShape shape) {
+    const std::size_t depth = shape.orders;
+    InsertScenario scenario{shape};
     scenario.buildBook();
     const tradeflow::OrderBook& book = scenario.book();
 
@@ -97,26 +101,36 @@ void measureLatency(benchmark::State& state, std::size_t depth) {
         ++taken;
         checkSnapshot(snapshot, depth);
     }
-    reportCommon(state, depth, taken);
+    reportCommon(state, shape, taken);
     samples.report(state);
+}
+
+void registerThroughput(const std::string& name, BookShape shape) {
+    benchmark::RegisterBenchmark(
+        name, [shape](benchmark::State& state) { measureThroughput(state, shape); })
+        ->UseManualTime();
 }
 
 }  // namespace
 
 void registerSnapshotBenchmarks() {
     for (const std::size_t size : bookSizes) {
-        benchmark::RegisterBenchmark(
-            "Snapshot/Throughput/" + std::to_string(size),
-            [size](benchmark::State& state) { measureThroughput(state, size); })
-            ->UseManualTime();
+        registerThroughput("Snapshot/Throughput/" + std::to_string(size), standardShape(size));
     }
     for (const std::size_t size : bookSizes) {
         benchmark::RegisterBenchmark(
             "Snapshot/Latency/" + std::to_string(size),
-            [size](benchmark::State& state) { measureLatency(state, size); })
+            [size](benchmark::State& state) { measureLatency(state, standardShape(size)); })
             ->UseManualTime()
             ->Iterations(static_cast<benchmark::IterationCount>(snapshotSamples(size)))
             ->Repetitions(1);
+    }
+    for (const BookShape& shape : levelSweepShapes) {
+        registerThroughput(
+            "LevelSweep/Snapshot/levels:" + std::to_string(shape.levelsPerSide), shape);
+    }
+    for (const BookShape& shape : depthSweepShapes) {
+        registerThroughput("DepthSweep/Snapshot/" + std::to_string(shape.orders), shape);
     }
 }
 

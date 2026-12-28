@@ -63,7 +63,7 @@ private:
 };
 
 void growHistory(benchmark::State& state, std::size_t depth) {
-    SingleFillScenario scenario{depth};
+    SingleFillScenario scenario{standardShape(depth)};
     scenario.buildBook();
     OrderBook& book = scenario.book();
 

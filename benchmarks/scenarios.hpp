@@ -8,6 +8,7 @@
 #include "tradeflow/types.hpp"
 
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 
 // A scenario owns a book and prepares the workload for it. Nothing in this file is
@@ -21,7 +22,7 @@ namespace bench {
 
 class Scenario {
 public:
-    explicit Scenario(std::size_t depth) : depth_{depth} {}
+    explicit Scenario(BookShape shape) : shape_{shape} {}
     virtual ~Scenario() = default;
 
     Scenario(const Scenario&) = delete;
@@ -29,12 +30,13 @@ public:
 
     // Replaces the book, and with it the trade history, by a new one.
     virtual void buildBook() = 0;
-    virtual std::size_t batchSize() const { return batchSizeFor(depth_); }
+    virtual std::size_t batchSize() const { return batchSizeFor(depth()); }
     virtual std::vector<Operation> nextBatch() = 0;
     virtual void restoreBook(const std::vector<Operation>& operations,
                              const std::vector<OperationResult>& results) = 0;
 
-    std::size_t depth() const { return depth_; }
+    std::size_t depth() const { return shape_.orders; }
+    std::size_t levels() const { return shape_.levelsPerSide; }
     tradeflow::OrderBook& book() { return book_; }
 
 protected:
@@ -75,9 +77,9 @@ protected:
     Random random_{seed};
 
 private:
-    std::size_t depth_;
+    BookShape shape_;
     tradeflow::OrderBook book_;
-    tradeflow::OrderId nextId_{1};
+    std::uint64_t nextOrderNumber_{1};
 };
 
 // Orders that do not cross. 10% of them create a new price level.
@@ -130,6 +132,35 @@ public:
 private:
     std::size_t thinLevelsPerSide() const;
 
+    std::size_t nextSide_{0};
+};
+
+// Each order is smaller than the oldest order at the best price, which stays in the
+// book with a smaller quantity.
+class PartialRestingFillScenario : public Scenario {
+public:
+    using Scenario::Scenario;
+    void buildBook() override;
+    std::vector<Operation> nextBatch() override;
+    void restoreBook(const std::vector<Operation>& operations,
+                     const std::vector<OperationResult>& results) override;
+
+private:
+    std::size_t nextSide_{0};
+};
+
+// Each order is twice as large as the only order it can match. The first half is
+// filled, and the other half rests at the same price as the new best order. The next
+// order comes from the other side and does the same with that remainder.
+class PartialIncomingFillScenario : public Scenario {
+public:
+    using Scenario::Scenario;
+    void buildBook() override;
+    std::vector<Operation> nextBatch() override;
+    void restoreBook(const std::vector<Operation>& operations,
+                     const std::vector<OperationResult>& results) override;
+
+private:
     std::size_t nextSide_{0};
 };
 

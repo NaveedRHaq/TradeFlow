@@ -14,8 +14,12 @@ enum class Action { Insert, Cancel, Match };
 
 struct Operation {
     Action action;
-    tradeflow::Order order;        // for Cancel: the order to cancel
-    std::size_t expectedFills{0};  // only Match has fills
+    tradeflow::Order order;      // for Cancel: the order to cancel
+    std::ptrdiff_t depthChange;  // change in the number of resting orders
+
+    // Only for Match.
+    std::size_t expectedFills{0};
+    tradeflow::Quantity expectedQuantity{0};
 };
 
 // The timed code stores what the engine returned here. It is checked and
@@ -41,9 +45,5 @@ inline void execute(tradeflow::OrderBook& book, const Operation& operation,
 void require(bool condition, const char* message);
 
 void checkResult(const Operation& operation, const OperationResult& result);
-
-// Change in the number of resting orders. Every fill of our workloads completely
-// fills one resting order.
-std::ptrdiff_t depthChange(const Operation& operation);
 
 }  // namespace bench

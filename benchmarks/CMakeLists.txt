@@ -37,6 +37,8 @@ add_executable(tradeflow_benchmarks
     book_layout.cpp
     history_benchmarks.cpp
     latency.cpp
+    measure.cpp
+    memory_benchmarks.cpp
     operations.cpp
     order_benchmarks.cpp
     scenarios.cpp

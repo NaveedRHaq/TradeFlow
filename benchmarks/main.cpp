@@ -65,6 +65,7 @@ int main(int argc, char** argv) {
         bench::registerOrderBenchmarks();
         bench::registerSnapshotBenchmarks();
         bench::registerHistoryBenchmarks();
+        bench::registerMemoryBenchmarks();
         benchmark::RunSpecifiedBenchmarks();
     } catch (const std::exception& error) {
         std::cerr << "Benchmark stopped: " << error.what() << "\n";

@@ -25,20 +25,11 @@ void checkResult(const Operation& operation, const OperationResult& result) {
             for (const tradeflow::Trade& trade : result.trades) {
                 filled += trade.quantity;
             }
-            require(filled == operation.order.getInitialQuantity(),
-                    "a matching order was not completely filled");
+            require(filled == operation.expectedQuantity,
+                    "a match filled an unexpected quantity");
             break;
         }
     }
-}
-
-std::ptrdiff_t depthChange(const Operation& operation) {
-    switch (operation.action) {
-        case Action::Insert: return 1;
-        case Action::Cancel: return -1;
-        case Action::Match:  return -static_cast<std::ptrdiff_t>(operation.expectedFills);
-    }
-    return 0;
 }
 
 }  // namespace bench
