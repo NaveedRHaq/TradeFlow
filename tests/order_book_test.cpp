@@ -4,10 +4,13 @@
 #include "tradeflow/order_book.hpp"
 #include "tradeflow/trade_history.hpp"
 
+#include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <stdexcept>
 #include <type_traits>
 #include <utility>
+#include <vector>
 
 namespace {
 
@@ -19,6 +22,7 @@ using tradeflow::Price;
 using tradeflow::Quantity;
 using tradeflow::Side;
 using tradeflow::TimeInForce;
+using tradeflow::Trade;
 using tradeflow::TradeHistory;
 using tradeflow::Trades;
 
@@ -36,6 +40,28 @@ Order marketBuy(OrderId id, Quantity quantity) {
 
 Order marketSell(OrderId id, Quantity quantity) {
     return Order{OrderType::Market, TimeInForce::FAK, id, Side::Sell, std::nullopt, quantity};
+}
+
+// The order IDs in one side of a snapshot, front of the queue first.
+std::vector<OrderId> idsOf(const std::vector<Order>& orders) {
+    std::vector<OrderId> ids;
+    for (const Order& order : orders) {
+        ids.push_back(order.getOrderId());
+    }
+    return ids;
+}
+
+std::uint64_t totalRemaining(const std::vector<Order>& orders) {
+    std::uint64_t total = 0;
+    for (const Order& order : orders) {
+        total += order.getRemainingQuantity();
+    }
+    return total;
+}
+
+bool sameTrade(const Trade& a, const Trade& b) {
+    return a.buyOrderId == b.buyOrderId && a.sellOrderId == b.sellOrderId &&
+           a.price == b.price && a.quantity == b.quantity;
 }
 
 // --------------------------------------------------
@@ -90,6 +116,16 @@ void best_bid_is_highest_and_best_ask_is_lowest() {
     CHECK(book.getBestAsk() == 90);
     CHECK(book.cancelOrder(5));
     CHECK(book.getBestAsk() == 105);
+
+    // The newly exposed price is also the one that trades next.
+    const Trades trades = book.addOrder(marketBuy(7, 1));
+    REQUIRE(trades.size() == 1);
+    CHECK(trades[0].sellOrderId == 6);
+    CHECK(trades[0].price == 105);
+
+    CHECK(book.getBestAsk() == 120);
+    CHECK(book.cancelOrder(4));
+    CHECK(!book.getBestAsk().has_value());
 }
 
 void limits_that_do_not_cross_do_not_trade() {
@@ -400,6 +436,75 @@ void cancelled_order_loses_its_place_in_the_queue() {
     CHECK(book.empty());
 }
 
+void thousands_of_orders_at_one_price_keep_their_order() {
+    constexpr OrderId orderCount = 5000;
+    constexpr OrderId firstCancelled = 2001;
+    constexpr OrderId lastCancelled = 3000;
+
+    OrderBook book;
+    std::vector<OrderId> expectedIds;    // orders that should survive the cancels
+    std::uint64_t expectedTotal = 0;     // their total quantity
+    std::uint64_t cancelledTotal = 0;
+    Quantity quantityBeforeGap = 0;      // total quantity of orders 1 to 2000
+
+    for (OrderId id = 1; id <= orderCount; ++id) {
+        const auto quantity = static_cast<Quantity>(id % 5 + 1);
+        REQUIRE(book.addOrder(limitSell(id, 100, quantity)).empty());
+
+        if (id >= firstCancelled && id <= lastCancelled) {
+            cancelledTotal += quantity;
+            continue;
+        }
+        expectedIds.push_back(id);
+        expectedTotal += quantity;
+        if (id < firstCancelled) {
+            quantityBeforeGap += quantity;
+        }
+    }
+
+    CHECK(book.getOrderCount() == orderCount);
+    CHECK(totalRemaining(book.getSnapshot().asks) == expectedTotal + cancelledTotal);
+
+    for (OrderId id = firstCancelled; id <= lastCancelled; ++id) {
+        REQUIRE(book.cancelOrder(id));
+    }
+
+    const auto afterCancels = book.getSnapshot();
+    CHECK(book.getOrderCount() == expectedIds.size());
+    CHECK(idsOf(afterCancels.asks) == expectedIds);
+    CHECK(totalRemaining(afterCancels.asks) == expectedTotal);
+
+    // Fill everything before the gap, plus 1 from the first order after it.
+    const Trades first = book.addOrder(limitBuy(orderCount + 1, 100, quantityBeforeGap + 1));
+    REQUIRE(first.size() == 2001);
+
+    // Then sweep up the rest with a market order bigger than the book.
+    const Trades second = book.addOrder(marketBuy(orderCount + 2, 1'000'000));
+    REQUIRE(second.size() == 2000);
+
+    std::vector<OrderId> filledIds;
+    std::uint64_t filledTotal = 0;
+    for (const Trade& trade : first) {
+        filledIds.push_back(trade.sellOrderId);
+        filledTotal += trade.quantity;
+    }
+    CHECK(first.back().sellOrderId == lastCancelled + 1);
+    CHECK(first.back().quantity == 1);
+
+    // The partly filled order is still at the front, so it trades again first.
+    CHECK(second.front().sellOrderId == lastCancelled + 1);
+    filledIds.pop_back();
+    for (const Trade& trade : second) {
+        filledIds.push_back(trade.sellOrderId);
+        filledTotal += trade.quantity;
+    }
+
+    CHECK(filledIds == expectedIds);
+    CHECK(filledTotal == expectedTotal);
+    CHECK(book.empty());
+    CHECK(!book.getBestAsk().has_value());
+}
+
 void partly_filled_order_can_be_cancelled_but_a_filled_one_cannot() {
     OrderBook book;
     CHECK(book.addOrder(limitSell(1, 100, 5)).empty());
@@ -471,6 +576,76 @@ void snapshot_lists_best_prices_first() {
     CHECK(snapshot.sequenceNumber == 4);
 }
 
+void snapshot_keeps_fifo_order_within_a_price() {
+    OrderBook book;
+
+    // The IDs are out of order on purpose: arrival order decides, not the ID.
+    CHECK(book.addOrder(limitBuy(3, 100, 5)).empty());
+    CHECK(book.addOrder(limitBuy(1, 100, 6)).empty());
+    CHECK(book.addOrder(limitBuy(2, 100, 7)).empty());
+    CHECK(book.addOrder(limitSell(6, 110, 5)).empty());
+    CHECK(book.addOrder(limitSell(4, 110, 6)).empty());
+    CHECK(book.addOrder(limitSell(5, 110, 7)).empty());
+
+    const std::vector<OrderId> bidOrder{3, 1, 2};
+    const std::vector<OrderId> askOrder{6, 4, 5};
+
+    const auto before = book.getSnapshot();
+    CHECK(idsOf(before.bids) == bidOrder);
+    CHECK(idsOf(before.asks) == askOrder);
+
+    // Partly fill the front order on each side. It must keep its place.
+    CHECK(book.addOrder(marketSell(7, 2)).size() == 1);
+    CHECK(book.addOrder(marketBuy(8, 4)).size() == 1);
+
+    const auto after = book.getSnapshot();
+    CHECK(idsOf(after.bids) == bidOrder);
+    CHECK(idsOf(after.asks) == askOrder);
+
+    REQUIRE(after.bids.size() == 3);
+    CHECK(after.bids[0].getRemainingQuantity() == 3);
+    CHECK(after.bids[1].getRemainingQuantity() == 6);
+    CHECK(after.bids[2].getRemainingQuantity() == 7);
+    REQUIRE(after.asks.size() == 3);
+    CHECK(after.asks[0].getRemainingQuantity() == 1);
+    CHECK(after.asks[1].getRemainingQuantity() == 6);
+    CHECK(after.asks[2].getRemainingQuantity() == 7);
+}
+
+void snapshot_does_not_change_after_later_trades() {
+    OrderBook book;
+    CHECK(book.addOrder(limitBuy(1, 100, 5)).empty());
+    CHECK(book.addOrder(limitBuy(2, 99, 6)).empty());
+    CHECK(book.addOrder(limitSell(3, 110, 7)).empty());
+
+    const auto snapshot = book.getSnapshot();
+
+    // Fill order 1, partly fill orders 2 and 3, then add a new order.
+    CHECK(book.addOrder(marketSell(4, 8)).size() == 2);
+    CHECK(book.addOrder(marketBuy(5, 2)).size() == 1);
+    CHECK(book.addOrder(limitBuy(6, 105, 1)).empty());
+
+    // The book has moved on...
+    const auto later = book.getSnapshot();
+    const std::vector<OrderId> laterBids{6, 2};
+    CHECK(idsOf(later.bids) == laterBids);
+    CHECK(later.sequenceNumber == 7);
+
+    // ...but the earlier snapshot still shows the old state.
+    REQUIRE(snapshot.bids.size() == 2);
+    CHECK(snapshot.bids[0].getOrderId() == 1);
+    CHECK(snapshot.bids[0].getPrice() == 100);
+    CHECK(snapshot.bids[0].getRemainingQuantity() == 5);
+    CHECK(snapshot.bids[1].getOrderId() == 2);
+    CHECK(snapshot.bids[1].getPrice() == 99);
+    CHECK(snapshot.bids[1].getRemainingQuantity() == 6);
+    REQUIRE(snapshot.asks.size() == 1);
+    CHECK(snapshot.asks[0].getOrderId() == 3);
+    CHECK(snapshot.asks[0].getPrice() == 110);
+    CHECK(snapshot.asks[0].getRemainingQuantity() == 7);
+    CHECK(snapshot.sequenceNumber == 3);
+}
+
 void sequence_number_rises_whenever_the_book_changes() {
     OrderBook book;
     CHECK(book.addOrder(limitSell(1, 100, 5)).empty());
@@ -479,7 +654,7 @@ void sequence_number_rises_whenever_the_book_changes() {
     // Fully filled, so this order never rests, but order 1 shrinks.
     CHECK(book.addOrder(limitBuy(2, 100, 2)).size() == 1);
     const auto afterTrade = book.getSnapshot().sequenceNumber;
-    CHECK(afterTrade > afterRest);
+    CHECK(afterTrade == afterRest + 1);
 
     CHECK(book.cancelOrder(1));
     const auto afterCancel = book.getSnapshot().sequenceNumber;
@@ -488,6 +663,37 @@ void sequence_number_rises_whenever_the_book_changes() {
     CHECK(!book.cancelOrder(1));
     CHECK(book.addOrder(marketBuy(3, 5)).empty());
     CHECK(book.getSnapshot().sequenceNumber == afterCancel);
+}
+
+void sequence_number_rises_once_per_trade() {
+    OrderBook book;
+    CHECK(book.addOrder(limitSell(1, 100, 2)).empty());
+    CHECK(book.addOrder(limitSell(2, 100, 3)).empty());
+    CHECK(book.addOrder(limitSell(3, 101, 4)).empty());
+    CHECK(book.getSnapshot().sequenceNumber == 3);
+
+    // One incoming order, three trades across two prices, nothing left to rest.
+    CHECK(book.addOrder(limitBuy(4, 101, 7)).size() == 3);
+    CHECK(book.getSnapshot().sequenceNumber == 6);
+
+    // One trade. Discarding the FAK remainder does not change the book.
+    CHECK(book.addOrder(limitBuy(5, 101, 10, TimeInForce::FAK)).size() == 1);
+    CHECK(book.getSnapshot().sequenceNumber == 7);
+}
+
+void sequence_number_counts_fills_and_the_resting_remainder() {
+    OrderBook book;
+    CHECK(book.addOrder(limitBuy(1, 100, 2)).empty());
+    CHECK(book.addOrder(limitBuy(2, 99, 3)).empty());
+    CHECK(book.getSnapshot().sequenceNumber == 2);
+
+    // Two trades (+2), then the remaining 4 rest (+1).
+    CHECK(book.addOrder(limitSell(3, 99, 9)).size() == 2);
+    CHECK(book.containsOrder(3));
+    CHECK(book.getSnapshot().sequenceNumber == 5);
+
+    CHECK(book.cancelOrder(3));
+    CHECK(book.getSnapshot().sequenceNumber == 6);
 }
 
 void trade_history_records_fills() {
@@ -519,6 +725,37 @@ void book_records_its_own_trades() {
     CHECK(book.getTradeHistory().getLastTradedPrice() == 101);
 }
 
+void trade_history_equals_all_returned_trades_in_order() {
+    OrderBook book;
+    Trades expected;
+
+    const std::vector<Order> incoming{
+        limitSell(1, 100, 5),
+        limitSell(2, 101, 5),
+        limitBuy(3, 101, 7),   // trades with 1, then 2
+        limitBuy(4, 99, 4),    // rests without trading
+        limitSell(5, 99, 6),   // trades with 4, then rests
+        marketBuy(6, 4),       // trades with 5, then 2
+    };
+
+    for (const Order& order : incoming) {
+        const Trades returned = book.addOrder(order);
+        expected.insert(expected.end(), returned.begin(), returned.end());
+        CHECK(book.getTradeHistory().getTradeCount() == expected.size());
+    }
+
+    // Neither a cancel nor a rejected order adds a trade.
+    CHECK_THROWS(book.addOrder(limitBuy(2, 101, 1)), std::invalid_argument);
+    CHECK(book.cancelOrder(2));
+
+    REQUIRE(expected.size() == 5);
+    const Trades& history = book.getTradeHistory().getTrades();
+    REQUIRE(history.size() == expected.size());
+    for (std::size_t i = 0; i < expected.size(); ++i) {
+        CHECK(sameTrade(history[i], expected[i]));
+    }
+}
+
 void move_keeps_resting_orders() {
     OrderBook original;
     CHECK(original.addOrder(limitBuy(1, 100, 4)).empty());
@@ -531,6 +768,52 @@ void move_keeps_resting_orders() {
     CHECK(!moved.getBestBid().has_value());
     CHECK(moved.getBestAsk() == 110);
     CHECK(moved.getOrderCount() == 1);
+}
+
+void move_assignment_replaces_the_old_contents() {
+    // The old book has better prices on both sides, so leftovers would show up.
+    OrderBook target;
+    CHECK(target.addOrder(limitBuy(1, 105, 3)).empty());
+    CHECK(target.addOrder(limitSell(2, 108, 3)).empty());
+    CHECK(target.addOrder(marketBuy(3, 1)).size() == 1);
+
+    OrderBook source;
+    CHECK(source.addOrder(limitBuy(11, 100, 4)).empty());
+    CHECK(source.addOrder(limitSell(12, 110, 7)).empty());
+    CHECK(source.addOrder(limitSell(13, 110, 5)).empty());
+    CHECK(source.addOrder(marketBuy(14, 2)).size() == 1);
+
+    target = std::move(source);
+
+    CHECK(!target.containsOrder(1));
+    CHECK(!target.containsOrder(2));
+    CHECK(!target.cancelOrder(1));
+
+    const auto snapshot = target.getSnapshot();
+    const std::vector<OrderId> movedBids{11};
+    const std::vector<OrderId> movedAsks{12, 13};
+    CHECK(idsOf(snapshot.bids) == movedBids);
+    CHECK(idsOf(snapshot.asks) == movedAsks);
+    CHECK(snapshot.sequenceNumber == 4);
+    CHECK(target.getOrderCount() == 3);
+    CHECK(target.getBestBid() == 100);
+    CHECK(target.getBestAsk() == 110);
+    CHECK(target.getTradeHistory().getTradeCount() == 1);
+    CHECK(target.getTradeHistory().getLastTradedPrice() == 110);
+
+    // The moved-in orders can still be cancelled and matched.
+    CHECK(target.cancelOrder(11));
+    CHECK(!target.getBestBid().has_value());
+
+    const Trades trades = target.addOrder(limitBuy(15, 110, 6));
+    REQUIRE(trades.size() == 2);
+    CHECK(trades[0].sellOrderId == 12);
+    CHECK(trades[0].quantity == 5);
+    CHECK(trades[1].sellOrderId == 13);
+    CHECK(trades[1].quantity == 1);
+
+    CHECK(target.cancelOrder(13));
+    CHECK(target.empty());
 }
 
 }  // namespace
@@ -563,6 +846,7 @@ int main() {
 
     RUN_TEST(cancel_removes_only_that_order);
     RUN_TEST(cancelled_order_loses_its_place_in_the_queue);
+    RUN_TEST(thousands_of_orders_at_one_price_keep_their_order);
     RUN_TEST(partly_filled_order_can_be_cancelled_but_a_filled_one_cannot);
     RUN_TEST(duplicate_live_id_is_rejected);
     RUN_TEST(duplicate_id_is_rejected_before_it_can_trade);
@@ -570,9 +854,15 @@ int main() {
 
     RUN_TEST(snapshot_of_an_empty_book_is_empty);
     RUN_TEST(snapshot_lists_best_prices_first);
+    RUN_TEST(snapshot_keeps_fifo_order_within_a_price);
+    RUN_TEST(snapshot_does_not_change_after_later_trades);
     RUN_TEST(sequence_number_rises_whenever_the_book_changes);
+    RUN_TEST(sequence_number_rises_once_per_trade);
+    RUN_TEST(sequence_number_counts_fills_and_the_resting_remainder);
     RUN_TEST(trade_history_records_fills);
     RUN_TEST(book_records_its_own_trades);
+    RUN_TEST(trade_history_equals_all_returned_trades_in_order);
     RUN_TEST(move_keeps_resting_orders);
+    RUN_TEST(move_assignment_replaces_the_old_contents);
     return test::finish();
 }
