@@ -1,0 +1,32 @@
+Price Time Priority:
+
+Give to hgihest Bidder
+- Then whoever order first
+
+L1: Best Bid Offer
+Most someone is willing to Pay
+Or Lowest Sell(Best Ask)
+
+Buy $100 -- BB(Best Bid)
+
+Sell $110 (Best Ask)
+
+
+L2: Market by Price
+
+Buy - 100(1 unit, 1 person), 90(10 unit, 2 people)
+Sell - 110(5 units, 2 people)
+
+L3: Market by order
+
+Price Time Preiortity - FIFO
+
+Rest on Order book, bid and wait
+
+Market Order -> Buy at $110
+Sell - 110(4 units, 2 people) (Seller chosen by who enetered ask first)
+
+Algo: Prorata
+
+1 unit at $300
+After, 10 unit at $300 <- Priority due to quanity despite coming later
