@@ -5,7 +5,8 @@
 
 Every number is the median of the rounds. The spread of a timing metric is
 (slowest - fastest) / fastest. Timing metrics are columns named ns, ending in
-_ns or _us, or containing ns_. A row with no timing metric prints "-".
+_ns or _us, or containing ns_. A row with no timing metric, or with only one
+measurement, prints "-".
 """
 
 import collections
@@ -19,15 +20,18 @@ VALUES = {"ns", "cycles", "instructions", "per_1000_cancels", "ns_close", "ns_on
           "orders_same_page", "orders_new_page", "median_ns_same_page", "median_ns_new_page"}
 
 
-def is_value(key):
-    return key in VALUES or key.endswith("_us")
-
-
 def is_timing(key):
     return key == "ns" or key.endswith("_ns") or key.endswith("_us") or "ns_" in key
 
 
+# A timing metric is always a measured value, even if VALUES does not list it.
+def is_value(key):
+    return key in VALUES or is_timing(key)
+
+
 def spread_text(rounds, key):
+    if len(rounds) < 2:
+        return "-"  # one measurement cannot show consistency
     times = [r[key] for r in rounds]
     fastest = min(times)
     slowest = max(times)
