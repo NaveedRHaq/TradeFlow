@@ -1,0 +1,54 @@
+{"experiment": "history growth", "mode": "normal", "new_mb": 1.6, "copied_mb": 0.8, "total_us": 49.0, "allocate_us": 0.1, "touch_us": 0.0, "free_us": 0.0, "copy_us": 48.8, "page_faults": 49}
+{"experiment": "history growth", "mode": "normal", "new_mb": 3.1, "copied_mb": 1.6, "total_us": 85.3, "allocate_us": 1.5, "touch_us": 0.0, "free_us": 0.2, "copy_us": 83.6, "page_faults": 98}
+{"experiment": "history growth", "mode": "normal", "new_mb": 6.3, "copied_mb": 3.1, "total_us": 157.0, "allocate_us": 1.4, "touch_us": 0.0, "free_us": 0.2, "copy_us": 155.3, "page_faults": 194}
+{"experiment": "history growth", "mode": "normal", "new_mb": 12.6, "copied_mb": 6.3, "total_us": 333.5, "allocate_us": 7.7, "touch_us": 0.0, "free_us": 0.1, "copy_us": 325.7, "page_faults": 386}
+{"experiment": "history growth", "mode": "normal", "new_mb": 25.2, "copied_mb": 12.6, "total_us": 665.5, "allocate_us": 1.7, "touch_us": 0.0, "free_us": 2.8, "copy_us": 661.1, "page_faults": 770}
+{"experiment": "history growth", "mode": "normal", "new_mb": 50.3, "copied_mb": 25.2, "total_us": 2890.1, "allocate_us": 3.8, "touch_us": 0.0, "free_us": 1.2, "copy_us": 2885.0, "page_faults": 1538}
+{"experiment": "history growth", "mode": "normal", "new_mb": 100.7, "copied_mb": 50.3, "total_us": 2642.2, "allocate_us": 5.1, "touch_us": 0.0, "free_us": 1.0, "copy_us": 2636.1, "page_faults": 3074}
+{"experiment": "history growth", "mode": "normal", "new_mb": 201.3, "copied_mb": 100.7, "total_us": 6396.5, "allocate_us": 4.8, "touch_us": 0.0, "free_us": 1.8, "copy_us": 6389.8, "page_faults": 6146}
+{"experiment": "history pages", "mode": "normal", "orders_same_page": 4992664, "median_ns_same_page": 42, "orders_new_page": 7312, "median_ns_new_page": 834}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 1.6, "copied_mb": 0.8, "total_us": 78.8, "allocate_us": 0.2, "touch_us": 69.7, "free_us": 0.0, "copy_us": 8.9, "page_faults": 96}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 3.1, "copied_mb": 1.6, "total_us": 141.1, "allocate_us": 1.6, "touch_us": 119.9, "free_us": 0.0, "copy_us": 19.6, "page_faults": 193}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 6.3, "copied_mb": 3.1, "total_us": 271.4, "allocate_us": 1.7, "touch_us": 228.9, "free_us": 0.2, "copy_us": 40.7, "page_faults": 385}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 12.6, "copied_mb": 6.3, "total_us": 604.8, "allocate_us": 1.8, "touch_us": 519.6, "free_us": 0.1, "copy_us": 83.3, "page_faults": 769}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 25.2, "copied_mb": 12.6, "total_us": 1079.4, "allocate_us": 3.0, "touch_us": 902.7, "free_us": 0.2, "copy_us": 173.5, "page_faults": 1537}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 50.3, "copied_mb": 25.2, "total_us": 2568.7, "allocate_us": 8.0, "touch_us": 2077.1, "free_us": 2.9, "copy_us": 480.7, "page_faults": 3073}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 100.7, "copied_mb": 50.3, "total_us": 4863.6, "allocate_us": 7.5, "touch_us": 3734.1, "free_us": 1.0, "copy_us": 1121.0, "page_faults": 6145}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 201.3, "copied_mb": 100.7, "total_us": 11724.4, "allocate_us": 6.2, "touch_us": 9499.8, "free_us": 1.1, "copy_us": 2217.2, "page_faults": 12289}
+{"experiment": "history pages", "mode": "pages used before", "orders_same_page": 4992663, "median_ns_same_page": 42, "orders_new_page": 7313, "median_ns_new_page": 83}
+{"experiment": "history growth", "mode": "normal", "new_mb": 1.6, "copied_mb": 0.8, "total_us": 37.9, "allocate_us": 0.2, "touch_us": 0.0, "free_us": 0.0, "copy_us": 37.6, "page_faults": 49}
+{"experiment": "history growth", "mode": "normal", "new_mb": 3.1, "copied_mb": 1.6, "total_us": 80.8, "allocate_us": 1.4, "touch_us": 0.0, "free_us": 0.1, "copy_us": 79.2, "page_faults": 98}
+{"experiment": "history growth", "mode": "normal", "new_mb": 6.3, "copied_mb": 3.1, "total_us": 166.8, "allocate_us": 1.9, "touch_us": 0.0, "free_us": 0.1, "copy_us": 164.8, "page_faults": 194}
+{"experiment": "history growth", "mode": "normal", "new_mb": 12.6, "copied_mb": 6.3, "total_us": 298.2, "allocate_us": 1.2, "touch_us": 0.0, "free_us": 0.0, "copy_us": 296.9, "page_faults": 386}
+{"experiment": "history growth", "mode": "normal", "new_mb": 25.2, "copied_mb": 12.6, "total_us": 681.0, "allocate_us": 1.5, "touch_us": 0.0, "free_us": 0.1, "copy_us": 679.4, "page_faults": 770}
+{"experiment": "history growth", "mode": "normal", "new_mb": 50.3, "copied_mb": 25.2, "total_us": 1734.8, "allocate_us": 4.0, "touch_us": 0.0, "free_us": 0.8, "copy_us": 1730.0, "page_faults": 1538}
+{"experiment": "history growth", "mode": "normal", "new_mb": 100.7, "copied_mb": 50.3, "total_us": 2952.4, "allocate_us": 5.5, "touch_us": 0.0, "free_us": 1.2, "copy_us": 2945.7, "page_faults": 3074}
+{"experiment": "history growth", "mode": "normal", "new_mb": 201.3, "copied_mb": 100.7, "total_us": 6262.0, "allocate_us": 4.6, "touch_us": 0.0, "free_us": 1.0, "copy_us": 6256.4, "page_faults": 6146}
+{"experiment": "history pages", "mode": "normal", "orders_same_page": 4992664, "median_ns_same_page": 42, "orders_new_page": 7312, "median_ns_new_page": 750}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 1.6, "copied_mb": 0.8, "total_us": 60.7, "allocate_us": 0.1, "touch_us": 50.7, "free_us": 0.0, "copy_us": 10.0, "page_faults": 96}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 3.1, "copied_mb": 1.6, "total_us": 153.1, "allocate_us": 1.8, "touch_us": 131.0, "free_us": 0.2, "copy_us": 20.0, "page_faults": 193}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 6.3, "copied_mb": 3.1, "total_us": 285.6, "allocate_us": 1.4, "touch_us": 243.1, "free_us": 0.1, "copy_us": 41.0, "page_faults": 385}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 12.6, "copied_mb": 6.3, "total_us": 626.3, "allocate_us": 1.7, "touch_us": 469.2, "free_us": 0.1, "copy_us": 155.3, "page_faults": 769}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 25.2, "copied_mb": 12.6, "total_us": 1454.8, "allocate_us": 3.1, "touch_us": 994.3, "free_us": 0.3, "copy_us": 457.0, "page_faults": 1537}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 50.3, "copied_mb": 25.2, "total_us": 2882.6, "allocate_us": 10.2, "touch_us": 1859.6, "free_us": 0.0, "copy_us": 1012.8, "page_faults": 3073}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 100.7, "copied_mb": 50.3, "total_us": 4851.2, "allocate_us": 4.8, "touch_us": 3778.8, "free_us": 0.6, "copy_us": 1067.0, "page_faults": 6145}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 201.3, "copied_mb": 100.7, "total_us": 9581.8, "allocate_us": 10.8, "touch_us": 7459.5, "free_us": 1.6, "copy_us": 2109.8, "page_faults": 12289}
+{"experiment": "history pages", "mode": "pages used before", "orders_same_page": 4992663, "median_ns_same_page": 42, "orders_new_page": 7313, "median_ns_new_page": 83}
+{"experiment": "history growth", "mode": "normal", "new_mb": 1.6, "copied_mb": 0.8, "total_us": 42.9, "allocate_us": 0.2, "touch_us": 0.0, "free_us": 0.0, "copy_us": 42.7, "page_faults": 49}
+{"experiment": "history growth", "mode": "normal", "new_mb": 3.1, "copied_mb": 1.6, "total_us": 80.1, "allocate_us": 1.2, "touch_us": 0.0, "free_us": 0.2, "copy_us": 78.7, "page_faults": 98}
+{"experiment": "history growth", "mode": "normal", "new_mb": 6.3, "copied_mb": 3.1, "total_us": 159.4, "allocate_us": 1.7, "touch_us": 0.0, "free_us": 0.0, "copy_us": 157.7, "page_faults": 194}
+{"experiment": "history growth", "mode": "normal", "new_mb": 12.6, "copied_mb": 6.3, "total_us": 332.2, "allocate_us": 1.5, "touch_us": 0.0, "free_us": 0.1, "copy_us": 330.6, "page_faults": 386}
+{"experiment": "history growth", "mode": "normal", "new_mb": 25.2, "copied_mb": 12.6, "total_us": 674.8, "allocate_us": 1.5, "touch_us": 0.0, "free_us": 0.1, "copy_us": 673.2, "page_faults": 770}
+{"experiment": "history growth", "mode": "normal", "new_mb": 50.3, "copied_mb": 25.2, "total_us": 1322.1, "allocate_us": 3.7, "touch_us": 0.0, "free_us": 0.4, "copy_us": 1318.1, "page_faults": 1538}
+{"experiment": "history growth", "mode": "normal", "new_mb": 100.7, "copied_mb": 50.3, "total_us": 3176.5, "allocate_us": 6.0, "touch_us": 0.0, "free_us": 1.0, "copy_us": 3169.6, "page_faults": 3074}
+{"experiment": "history growth", "mode": "normal", "new_mb": 201.3, "copied_mb": 100.7, "total_us": 6491.2, "allocate_us": 6.7, "touch_us": 0.0, "free_us": 1.2, "copy_us": 6483.3, "page_faults": 6146}
+{"experiment": "history pages", "mode": "normal", "orders_same_page": 4992663, "median_ns_same_page": 42, "orders_new_page": 7313, "median_ns_new_page": 833}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 1.6, "copied_mb": 0.8, "total_us": 78.8, "allocate_us": 0.2, "touch_us": 68.6, "free_us": 0.0, "copy_us": 10.0, "page_faults": 96}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 3.1, "copied_mb": 1.6, "total_us": 148.8, "allocate_us": 1.5, "touch_us": 127.0, "free_us": 0.2, "copy_us": 20.1, "page_faults": 193}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 6.3, "copied_mb": 3.1, "total_us": 284.4, "allocate_us": 1.9, "touch_us": 240.5, "free_us": 0.2, "copy_us": 41.7, "page_faults": 385}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 12.6, "copied_mb": 6.3, "total_us": 708.6, "allocate_us": 2.0, "touch_us": 573.3, "free_us": 0.2, "copy_us": 133.0, "page_faults": 769}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 25.2, "copied_mb": 12.6, "total_us": 1311.8, "allocate_us": 4.0, "touch_us": 1002.8, "free_us": 0.5, "copy_us": 304.5, "page_faults": 1537}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 50.3, "copied_mb": 25.2, "total_us": 2270.1, "allocate_us": 3.9, "touch_us": 1783.5, "free_us": 0.3, "copy_us": 482.3, "page_faults": 3073}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 100.7, "copied_mb": 50.3, "total_us": 5196.5, "allocate_us": 5.8, "touch_us": 3946.8, "free_us": 0.5, "copy_us": 1243.5, "page_faults": 6145}
+{"experiment": "history growth", "mode": "pages used before", "new_mb": 201.3, "copied_mb": 100.7, "total_us": 10146.3, "allocate_us": 7.7, "touch_us": 8054.5, "free_us": 0.6, "copy_us": 2083.6, "page_faults": 12289}
+{"experiment": "history pages", "mode": "pages used before", "orders_same_page": 4992664, "median_ns_same_page": 42, "orders_new_page": 7312, "median_ns_new_page": 83}

@@ -24,3 +24,5 @@ compile_commands.json
 
 # Logs
 *.log
+# Recordings of the profilers. They are large and can be made again.
+profiling/traces/

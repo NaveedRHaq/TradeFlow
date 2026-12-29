@@ -1,0 +1,89 @@
+Types (bytes)
+  Order                        sizeof   40   alignof  8
+  Trade                        sizeof   24   alignof  8
+  OrderEntry                   sizeof   16   alignof  8
+  PriceLevel                   sizeof   32   alignof  8
+  std::optional<Price>         sizeof    8   alignof  4
+  OrderQueue (std::list)       sizeof   24   alignof  8
+  OrderQueue::iterator         sizeof    8   alignof  8
+  OrderIndex (unordered_map)   sizeof   40   alignof  8
+  OrderIndex::value_type       sizeof   24   alignof  8
+  Bids (std::map)              sizeof   24   alignof  8
+  Bids::value_type             sizeof   40   alignof  8
+  Trades (std::vector)         sizeof   24   alignof  8
+  OrderBook                    sizeof  120   alignof  8
+
+Padding inside a type (bytes)
+  Order                        members   36   padding  4
+  std::optional<Price>         members    5   padding  3
+  Trade                        members   24   padding  0
+  OrderEntry                   members   16   padding  0
+  PriceLevel                   members   32   padding  0
+
+Estimate per order: list node (2 pointers + Order) 56, hash node (pointer + hash + value) 40, one bucket pointer 8
+
+100000 orders, 1000 levels per side, new book
+  hash table: 102877 buckets, load factor 0.97, 97% of the buckets used, longest 1, 1.00 orders compared per lookup
+  measured: 121.8 bytes per order = 64.0 list nodes + 48.0 hash nodes + 1.6 price levels + 8.2 hash buckets
+  overhead: 81.8 bytes per order are not the Order itself (67%)
+  next order of the same level: median distance 70 KB, same cache line 0.0%, same page 7.8%
+  one cancel uses 4.7 different cache lines on 3.8 different pages, plus the hash bucket
+100000 orders, 1000 levels per side, after replacing random orders
+  hash table: 102877 buckets, load factor 0.97, 73% of the buckets used, longest 4, 1.28 orders compared per lookup
+  next order of the same level: median distance 5561 KB, same cache line 0.0%, same page 0.7%
+  one cancel uses 5.9 different cache lines on 5.7 different pages, plus the hash bucket
+
+200000 orders, 1000 levels per side, new book
+  hash table: 205759 buckets, load factor 0.97, 97% of the buckets used, longest 1, 1.00 orders compared per lookup
+  measured: 121.0 bytes per order = 64.0 list nodes + 48.0 hash nodes + 0.8 price levels + 8.2 hash buckets
+  overhead: 81.0 bytes per order are not the Order itself (67%)
+  next order of the same level: median distance 69 KB, same cache line 0.0%, same page 7.9%
+  one cancel uses 4.7 different cache lines on 3.8 different pages, plus the hash bucket
+200000 orders, 1000 levels per side, after replacing random orders
+  hash table: 205759 buckets, load factor 0.97, 73% of the buckets used, longest 4, 1.28 orders compared per lookup
+  next order of the same level: median distance 7300 KB, same cache line 0.0%, same page 0.5%
+  one cancel uses 6.0 different cache lines on 5.8 different pages, plus the hash bucket
+
+300000 orders, 1000 levels per side, new book
+  hash table: 411527 buckets, load factor 0.73, 73% of the buckets used, longest 1, 1.00 orders compared per lookup
+  measured: 123.5 bytes per order = 64.0 list nodes + 48.0 hash nodes + 0.5 price levels + 11.0 hash buckets
+  overhead: 83.5 bytes per order are not the Order itself (68%)
+  next order of the same level: median distance 119 KB, same cache line 0.0%, same page 7.9%
+  one cancel uses 4.7 different cache lines on 3.8 different pages, plus the hash bucket
+300000 orders, 1000 levels per side, after replacing random orders
+  hash table: 411527 buckets, load factor 0.73, 61% of the buckets used, longest 3, 1.16 orders compared per lookup
+  next order of the same level: median distance 8992 KB, same cache line 0.0%, same page 0.5%
+  one cancel uses 5.9 different cache lines on 5.7 different pages, plus the hash bucket
+
+500000 orders, 1000 levels per side, new book
+  hash table: 823117 buckets, load factor 0.61, 61% of the buckets used, longest 1, 1.00 orders compared per lookup
+  measured: 125.5 bytes per order = 64.0 list nodes + 48.0 hash nodes + 0.3 price levels + 13.2 hash buckets
+  overhead: 85.5 bytes per order are not the Order itself (68%)
+  next order of the same level: median distance 68 KB, same cache line 0.0%, same page 7.9%
+  one cancel uses 4.7 different cache lines on 3.8 different pages, plus the hash bucket
+500000 orders, 1000 levels per side, after replacing random orders
+  hash table: 823117 buckets, load factor 0.61, 53% of the buckets used, longest 3, 1.12 orders compared per lookup
+  next order of the same level: median distance 15751 KB, same cache line 0.0%, same page 0.4%
+  one cancel uses 5.9 different cache lines on 5.7 different pages, plus the hash bucket
+
+750000 orders, 1000 levels per side, new book
+  hash table: 823117 buckets, load factor 0.91, 91% of the buckets used, longest 1, 1.00 orders compared per lookup
+  measured: 121.0 bytes per order = 64.0 list nodes + 48.0 hash nodes + 0.2 price levels + 8.8 hash buckets
+  overhead: 81.0 bytes per order are not the Order itself (67%)
+  next order of the same level: median distance 119 KB, same cache line 0.0%, same page 8.0%
+  one cancel uses 4.7 different cache lines on 3.8 different pages, plus the hash bucket
+750000 orders, 1000 levels per side, after replacing random orders
+  hash table: 823117 buckets, load factor 0.91, 70% of the buckets used, longest 4, 1.25 orders compared per lookup
+  next order of the same level: median distance 20913 KB, same cache line 0.0%, same page 0.4%
+  one cancel uses 6.0 different cache lines on 5.8 different pages, plus the hash bucket
+
+1000000 orders, 1000 levels per side, new book
+  hash table: 1646237 buckets, load factor 0.61, 61% of the buckets used, longest 1, 1.00 orders compared per lookup
+  measured: 125.3 bytes per order = 64.0 list nodes + 48.0 hash nodes + 0.2 price levels + 13.2 hash buckets
+  overhead: 85.3 bytes per order are not the Order itself (68%)
+  next order of the same level: median distance 119 KB, same cache line 0.0%, same page 7.9%
+  one cancel uses 4.7 different cache lines on 3.8 different pages, plus the hash bucket
+1000000 orders, 1000 levels per side, after replacing random orders
+  hash table: 1646237 buckets, load factor 0.61, 53% of the buckets used, longest 3, 1.12 orders compared per lookup
+  next order of the same level: median distance 27540 KB, same cache line 0.0%, same page 0.4%
+  one cancel uses 5.9 different cache lines on 5.7 different pages, plus the hash bucket

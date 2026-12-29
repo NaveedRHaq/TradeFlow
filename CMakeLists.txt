@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TRADEFLOW_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(TRADEFLOW_BUILD_BENCHMARKS "Build the benchmarks (Release only, downloads Google Benchmark)" OFF)
+option(TRADEFLOW_BUILD_PROFILING "Build the profiling workloads (Release only, macOS only)" OFF)
 
 # Build flags shared by the library and every test. An INTERFACE library has no
 # source files; it only passes these flags to the targets that link to it.
@@ -70,4 +71,7 @@ tradeflow_add_test(randomized_order_book)
 
 if(TRADEFLOW_BUILD_BENCHMARKS)
     add_subdirectory(benchmarks)
+endif()
+if(TRADEFLOW_BUILD_PROFILING)
+    add_subdirectory(profiling)
 endif()

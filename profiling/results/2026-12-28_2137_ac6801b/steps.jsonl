@@ -1,0 +1,420 @@
+{"experiment": "mirror check", "orders": 100000, "levels": 1000, "ns": 58.2}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "find", "ns": 6.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "read order", "ns": 7.6}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "unlink index", "ns": 19.5}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "free index node", "ns": 37.8}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "unlink order", "ns": 41.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "free order node", "ns": 58.0}
+{"experiment": "erased levels", "orders": 100000, "levels": 1000, "per_1000_cancels": 0.16}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "nothing", "ns": 24.2, "instructions": 142}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "atomic addition", "ns": 25.5, "instructions": 148}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "memory barrier", "ns": 24.8, "instructions": 144}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "50 simple instructions", "ns": 28.3, "instructions": 242}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "100 simple instructions", "ns": 37.5, "instructions": 342}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "250 simple instructions", "ns": 64.9, "instructions": 642}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "allocate and free another block", "ns": 63.8, "instructions": 776}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "the real free", "ns": 57.6, "instructions": 601}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "nothing", "ns": 388.3}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "address translations", "ns": 369.6}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "data", "ns": 103.3}
+{"experiment": "mirror check", "orders": 200000, "levels": 1000, "ns": 117.6}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "find", "ns": 8.4}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "read order", "ns": 12.4}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "unlink index", "ns": 29.0}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "free index node", "ns": 59.9}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "unlink order", "ns": 67.0}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "free order node", "ns": 99.3}
+{"experiment": "erased levels", "orders": 200000, "levels": 1000, "per_1000_cancels": 0.04}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "nothing", "ns": 37.4, "instructions": 142}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "atomic addition", "ns": 43.6, "instructions": 148}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "memory barrier", "ns": 43.2, "instructions": 144}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "50 simple instructions", "ns": 46.7, "instructions": 242}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "100 simple instructions", "ns": 62.7, "instructions": 342}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "250 simple instructions", "ns": 107.9, "instructions": 642}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "allocate and free another block", "ns": 90.0, "instructions": 776}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "the real free", "ns": 98.8, "instructions": 638}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "nothing", "ns": 449.2}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "address translations", "ns": 428.3}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "data", "ns": 117.9}
+{"experiment": "mirror check", "orders": 300000, "levels": 1000, "ns": 165.2}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "find", "ns": 13.1}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "read order", "ns": 19.1}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "unlink index", "ns": 47.0}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "free index node", "ns": 100.8}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "unlink order", "ns": 110.5}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "free order node", "ns": 164.2}
+{"experiment": "erased levels", "orders": 300000, "levels": 1000, "per_1000_cancels": 0.02}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "nothing", "ns": 55.6, "instructions": 142}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "atomic addition", "ns": 61.8, "instructions": 148}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "memory barrier", "ns": 60.8, "instructions": 144}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "50 simple instructions", "ns": 70.9, "instructions": 242}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "100 simple instructions", "ns": 97.9, "instructions": 342}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "250 simple instructions", "ns": 171.6, "instructions": 642}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "allocate and free another block", "ns": 139.0, "instructions": 776}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "the real free", "ns": 152.4, "instructions": 658}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "nothing", "ns": 480.4}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "address translations", "ns": 431.7}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "data", "ns": 124.6}
+{"experiment": "mirror check", "orders": 500000, "levels": 1000, "ns": 303.8}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "find", "ns": 19.5}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "read order", "ns": 27.2}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "unlink index", "ns": 72.4}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "free index node", "ns": 166.0}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "unlink order", "ns": 181.3}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "free order node", "ns": 281.0}
+{"experiment": "erased levels", "orders": 500000, "levels": 1000, "per_1000_cancels": 0.01}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "nothing", "ns": 96.4, "instructions": 142}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "atomic addition", "ns": 103.2, "instructions": 148}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "memory barrier", "ns": 100.5, "instructions": 144}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "50 simple instructions", "ns": 123.6, "instructions": 242}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "100 simple instructions", "ns": 174.9, "instructions": 342}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "250 simple instructions", "ns": 322.2, "instructions": 642}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "allocate and free another block", "ns": 293.6, "instructions": 776}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "the real free", "ns": 292.8, "instructions": 680}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "nothing", "ns": 481.7}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "address translations", "ns": 422.1}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "data", "ns": 130.0}
+{"experiment": "mirror check", "orders": 750000, "levels": 1000, "ns": 380.4}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "find", "ns": 24.5}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "read order", "ns": 33.3}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "unlink index", "ns": 88.5}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "free index node", "ns": 207.0}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "unlink order", "ns": 224.9}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "free order node", "ns": 363.8}
+{"experiment": "erased levels", "orders": 750000, "levels": 1000, "per_1000_cancels": 0.01}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "nothing", "ns": 110.8, "instructions": 142}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "atomic addition", "ns": 117.0, "instructions": 148}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "memory barrier", "ns": 114.2, "instructions": 144}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "50 simple instructions", "ns": 141.3, "instructions": 242}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "100 simple instructions", "ns": 201.0, "instructions": 342}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "250 simple instructions", "ns": 373.5, "instructions": 642}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "allocate and free another block", "ns": 340.8, "instructions": 776}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "the real free", "ns": 347.2, "instructions": 693}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "nothing", "ns": 522.5}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "address translations", "ns": 432.9}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "data", "ns": 131.7}
+{"experiment": "mirror check", "orders": 1000000, "levels": 1000, "ns": 472.3}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "find", "ns": 25.4}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "read order", "ns": 35.4}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "unlink index", "ns": 104.6}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "free index node", "ns": 244.6}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "unlink order", "ns": 260.3}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "free order node", "ns": 442.6}
+{"experiment": "erased levels", "orders": 1000000, "levels": 1000, "per_1000_cancels": 0.00}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "nothing", "ns": 137.5, "instructions": 142}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "atomic addition", "ns": 139.4, "instructions": 148}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "memory barrier", "ns": 138.8, "instructions": 144}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "50 simple instructions", "ns": 166.2, "instructions": 242}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "100 simple instructions", "ns": 241.8, "instructions": 342}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "250 simple instructions", "ns": 463.7, "instructions": 642}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "allocate and free another block", "ns": 451.4, "instructions": 776}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "the real free", "ns": 440.8, "instructions": 701}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "nothing", "ns": 588.3}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "address translations", "ns": 492.1}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "data", "ns": 138.3}
+{"experiment": "mirror check", "orders": 100000, "levels": 25000, "ns": 126.8}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "find", "ns": 6.9}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "read order", "ns": 9.4}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "unlink index", "ns": 22.7}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "free index node", "ns": 43.9}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "unlink order", "ns": 88.2}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "free order node", "ns": 106.2}
+{"experiment": "erased levels", "orders": 100000, "levels": 25000, "per_1000_cancels": 217.73}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "nothing", "ns": 72.2, "instructions": 239}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "atomic addition", "ns": 74.1, "instructions": 246}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "memory barrier", "ns": 73.1, "instructions": 241}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "50 simple instructions", "ns": 77.7, "instructions": 340}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "100 simple instructions", "ns": 89.8, "instructions": 440}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "250 simple instructions", "ns": 122.8, "instructions": 740}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "allocate and free another block", "ns": 121.5, "instructions": 876}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "the real free", "ns": 111.6, "instructions": 698}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "nothing", "ns": 704.6}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "address translations", "ns": 697.1}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "data", "ns": 410.8}
+{"experiment": "mirror check", "orders": 100000, "levels": 1000, "ns": 65.0}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "find", "ns": 6.4}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "read order", "ns": 7.8}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "unlink index", "ns": 20.4}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "free index node", "ns": 39.0}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "unlink order", "ns": 42.5}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "free order node", "ns": 60.0}
+{"experiment": "erased levels", "orders": 100000, "levels": 1000, "per_1000_cancels": 0.17}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "nothing", "ns": 25.5, "instructions": 142}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "atomic addition", "ns": 26.7, "instructions": 148}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "memory barrier", "ns": 26.1, "instructions": 144}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "50 simple instructions", "ns": 29.8, "instructions": 242}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "100 simple instructions", "ns": 39.8, "instructions": 342}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "250 simple instructions", "ns": 68.6, "instructions": 642}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "allocate and free another block", "ns": 66.8, "instructions": 776}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "the real free", "ns": 61.1, "instructions": 601}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "nothing", "ns": 386.2}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "address translations", "ns": 376.7}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "data", "ns": 103.3}
+{"experiment": "mirror check", "orders": 200000, "levels": 1000, "ns": 99.9}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "find", "ns": 9.0}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "read order", "ns": 13.4}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "unlink index", "ns": 31.4}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "free index node", "ns": 62.8}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "unlink order", "ns": 72.0}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "free order node", "ns": 106.5}
+{"experiment": "erased levels", "orders": 200000, "levels": 1000, "per_1000_cancels": 0.04}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "nothing", "ns": 40.5, "instructions": 142}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "atomic addition", "ns": 46.5, "instructions": 148}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "memory barrier", "ns": 45.7, "instructions": 144}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "50 simple instructions", "ns": 50.4, "instructions": 242}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "100 simple instructions", "ns": 67.8, "instructions": 342}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "250 simple instructions", "ns": 116.5, "instructions": 642}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "allocate and free another block", "ns": 93.8, "instructions": 776}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "the real free", "ns": 106.5, "instructions": 638}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "nothing", "ns": 427.5}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "address translations", "ns": 396.7}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "data", "ns": 115.4}
+{"experiment": "mirror check", "orders": 300000, "levels": 1000, "ns": 190.8}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "find", "ns": 14.2}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "read order", "ns": 20.7}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "unlink index", "ns": 50.6}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "free index node", "ns": 109.3}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "unlink order", "ns": 120.6}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "free order node", "ns": 181.8}
+{"experiment": "erased levels", "orders": 300000, "levels": 1000, "per_1000_cancels": 0.02}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "nothing", "ns": 64.5, "instructions": 142}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "atomic addition", "ns": 70.8, "instructions": 148}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "memory barrier", "ns": 69.4, "instructions": 144}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "50 simple instructions", "ns": 82.9, "instructions": 242}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "100 simple instructions", "ns": 113.9, "instructions": 342}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "250 simple instructions", "ns": 201.5, "instructions": 642}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "allocate and free another block", "ns": 164.8, "instructions": 776}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "the real free", "ns": 177.1, "instructions": 658}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "nothing", "ns": 436.2}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "address translations", "ns": 381.7}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "data", "ns": 121.7}
+{"experiment": "mirror check", "orders": 500000, "levels": 1000, "ns": 296.8}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "find", "ns": 19.9}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "read order", "ns": 28.1}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "unlink index", "ns": 74.0}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "free index node", "ns": 171.2}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "unlink order", "ns": 186.8}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "free order node", "ns": 289.1}
+{"experiment": "erased levels", "orders": 500000, "levels": 1000, "per_1000_cancels": 0.01}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "nothing", "ns": 96.0, "instructions": 142}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "atomic addition", "ns": 101.0, "instructions": 148}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "memory barrier", "ns": 99.7, "instructions": 144}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "50 simple instructions", "ns": 122.7, "instructions": 242}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "100 simple instructions", "ns": 174.3, "instructions": 342}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "250 simple instructions", "ns": 318.1, "instructions": 642}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "allocate and free another block", "ns": 287.8, "instructions": 776}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "the real free", "ns": 288.5, "instructions": 679}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "nothing", "ns": 502.5}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "address translations", "ns": 432.9}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "data", "ns": 129.2}
+{"experiment": "mirror check", "orders": 750000, "levels": 1000, "ns": 367.7}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "find", "ns": 23.6}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "read order", "ns": 32.5}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "unlink index", "ns": 85.8}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "free index node", "ns": 201.4}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "unlink order", "ns": 217.4}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "free order node", "ns": 350.8}
+{"experiment": "erased levels", "orders": 750000, "levels": 1000, "per_1000_cancels": 0.00}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "nothing", "ns": 115.7, "instructions": 142}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "atomic addition", "ns": 121.1, "instructions": 148}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "memory barrier", "ns": 118.8, "instructions": 144}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "50 simple instructions", "ns": 146.2, "instructions": 242}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "100 simple instructions", "ns": 209.0, "instructions": 342}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "250 simple instructions", "ns": 390.9, "instructions": 642}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "allocate and free another block", "ns": 361.5, "instructions": 776}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "the real free", "ns": 364.0, "instructions": 693}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "nothing", "ns": 540.8}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "address translations", "ns": 431.7}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "data", "ns": 134.2}
+{"experiment": "mirror check", "orders": 1000000, "levels": 1000, "ns": 397.8}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "find", "ns": 24.2}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "read order", "ns": 33.8}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "unlink index", "ns": 94.8}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "free index node", "ns": 226.5}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "unlink order", "ns": 242.2}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "free order node", "ns": 405.5}
+{"experiment": "erased levels", "orders": 1000000, "levels": 1000, "per_1000_cancels": 0.00}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "nothing", "ns": 125.7, "instructions": 142}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "atomic addition", "ns": 129.6, "instructions": 148}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "memory barrier", "ns": 128.0, "instructions": 144}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "50 simple instructions", "ns": 155.8, "instructions": 242}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "100 simple instructions", "ns": 225.8, "instructions": 342}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "250 simple instructions", "ns": 429.8, "instructions": 642}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "allocate and free another block", "ns": 407.6, "instructions": 776}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "the real free", "ns": 401.2, "instructions": 700}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "nothing", "ns": 559.2}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "address translations", "ns": 450.0}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "data", "ns": 132.9}
+{"experiment": "mirror check", "orders": 100000, "levels": 25000, "ns": 106.5}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "find", "ns": 6.8}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "read order", "ns": 9.2}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "unlink index", "ns": 22.8}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "free index node", "ns": 44.0}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "unlink order", "ns": 88.5}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "free order node", "ns": 105.6}
+{"experiment": "erased levels", "orders": 100000, "levels": 25000, "per_1000_cancels": 218.00}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "nothing", "ns": 64.7, "instructions": 241}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "atomic addition", "ns": 66.0, "instructions": 246}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "memory barrier", "ns": 65.8, "instructions": 243}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "50 simple instructions", "ns": 70.5, "instructions": 340}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "100 simple instructions", "ns": 80.5, "instructions": 440}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "250 simple instructions", "ns": 110.0, "instructions": 740}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "allocate and free another block", "ns": 105.4, "instructions": 875}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "the real free", "ns": 102.0, "instructions": 699}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "nothing", "ns": 666.2}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "address translations", "ns": 643.8}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "data", "ns": 402.1}
+{"experiment": "mirror check", "orders": 100000, "levels": 1000, "ns": 59.0}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "find", "ns": 6.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "read order", "ns": 7.7}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "unlink index", "ns": 19.5}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "free index node", "ns": 37.7}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "unlink order", "ns": 41.1}
+{"experiment": "cancel steps", "orders": 100000, "levels": 1000, "up_to": "free order node", "ns": 57.9}
+{"experiment": "erased levels", "orders": 100000, "levels": 1000, "per_1000_cancels": 0.12}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "nothing", "ns": 24.7, "instructions": 142}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "atomic addition", "ns": 25.8, "instructions": 148}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "memory barrier", "ns": 25.3, "instructions": 144}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "50 simple instructions", "ns": 28.8, "instructions": 242}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "100 simple instructions", "ns": 38.1, "instructions": 342}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "250 simple instructions", "ns": 66.2, "instructions": 642}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "allocate and free another block", "ns": 64.3, "instructions": 776}
+{"experiment": "cancel without free", "orders": 100000, "levels": 1000, "instead": "the real free", "ns": 58.4, "instructions": 601}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "nothing", "ns": 400.8}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "address translations", "ns": 375.4}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 1000, "prepared": "data", "ns": 102.5}
+{"experiment": "mirror check", "orders": 200000, "levels": 1000, "ns": 99.4}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "find", "ns": 8.7}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "read order", "ns": 13.0}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "unlink index", "ns": 30.0}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "free index node", "ns": 61.6}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "unlink order", "ns": 69.7}
+{"experiment": "cancel steps", "orders": 200000, "levels": 1000, "up_to": "free order node", "ns": 103.9}
+{"experiment": "erased levels", "orders": 200000, "levels": 1000, "per_1000_cancels": 0.05}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "nothing", "ns": 38.7, "instructions": 142}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "atomic addition", "ns": 44.5, "instructions": 148}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "memory barrier", "ns": 44.0, "instructions": 144}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "50 simple instructions", "ns": 48.0, "instructions": 242}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "100 simple instructions", "ns": 65.2, "instructions": 342}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "250 simple instructions", "ns": 110.5, "instructions": 642}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "allocate and free another block", "ns": 89.3, "instructions": 776}
+{"experiment": "cancel without free", "orders": 200000, "levels": 1000, "instead": "the real free", "ns": 101.6, "instructions": 638}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "nothing", "ns": 434.2}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "address translations", "ns": 404.2}
+{"experiment": "cancel after emptying the caches", "orders": 200000, "levels": 1000, "prepared": "data", "ns": 117.9}
+{"experiment": "mirror check", "orders": 300000, "levels": 1000, "ns": 180.5}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "find", "ns": 14.3}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "read order", "ns": 20.8}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "unlink index", "ns": 51.2}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "free index node", "ns": 111.5}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "unlink order", "ns": 121.1}
+{"experiment": "cancel steps", "orders": 300000, "levels": 1000, "up_to": "free order node", "ns": 183.2}
+{"experiment": "erased levels", "orders": 300000, "levels": 1000, "per_1000_cancels": 0.02}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "nothing", "ns": 64.4, "instructions": 142}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "atomic addition", "ns": 71.2, "instructions": 148}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "memory barrier", "ns": 69.5, "instructions": 144}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "50 simple instructions", "ns": 82.1, "instructions": 242}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "100 simple instructions", "ns": 113.4, "instructions": 342}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "250 simple instructions", "ns": 201.5, "instructions": 642}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "allocate and free another block", "ns": 169.0, "instructions": 776}
+{"experiment": "cancel without free", "orders": 300000, "levels": 1000, "instead": "the real free", "ns": 179.0, "instructions": 658}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "nothing", "ns": 445.8}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "address translations", "ns": 409.2}
+{"experiment": "cancel after emptying the caches", "orders": 300000, "levels": 1000, "prepared": "data", "ns": 122.1}
+{"experiment": "mirror check", "orders": 500000, "levels": 1000, "ns": 304.1}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "find", "ns": 19.2}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "read order", "ns": 26.9}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "unlink index", "ns": 70.8}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "free index node", "ns": 163.6}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "unlink order", "ns": 178.4}
+{"experiment": "cancel steps", "orders": 500000, "levels": 1000, "up_to": "free order node", "ns": 277.3}
+{"experiment": "erased levels", "orders": 500000, "levels": 1000, "per_1000_cancels": 0.01}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "nothing", "ns": 95.0, "instructions": 142}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "atomic addition", "ns": 101.3, "instructions": 148}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "memory barrier", "ns": 99.3, "instructions": 144}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "50 simple instructions", "ns": 121.8, "instructions": 242}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "100 simple instructions", "ns": 171.6, "instructions": 342}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "250 simple instructions", "ns": 314.1, "instructions": 642}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "allocate and free another block", "ns": 286.1, "instructions": 776}
+{"experiment": "cancel without free", "orders": 500000, "levels": 1000, "instead": "the real free", "ns": 286.0, "instructions": 679}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "nothing", "ns": 493.3}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "address translations", "ns": 432.1}
+{"experiment": "cancel after emptying the caches", "orders": 500000, "levels": 1000, "prepared": "data", "ns": 129.2}
+{"experiment": "mirror check", "orders": 750000, "levels": 1000, "ns": 371.1}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "find", "ns": 24.5}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "read order", "ns": 33.5}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "unlink index", "ns": 89.5}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "free index node", "ns": 211.0}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "unlink order", "ns": 227.5}
+{"experiment": "cancel steps", "orders": 750000, "levels": 1000, "up_to": "free order node", "ns": 370.1}
+{"experiment": "erased levels", "orders": 750000, "levels": 1000, "per_1000_cancels": 0.01}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "nothing", "ns": 111.9, "instructions": 142}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "atomic addition", "ns": 117.8, "instructions": 148}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "memory barrier", "ns": 115.0, "instructions": 144}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "50 simple instructions", "ns": 141.7, "instructions": 242}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "100 simple instructions", "ns": 203.0, "instructions": 342}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "250 simple instructions", "ns": 376.2, "instructions": 642}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "allocate and free another block", "ns": 357.6, "instructions": 776}
+{"experiment": "cancel without free", "orders": 750000, "levels": 1000, "instead": "the real free", "ns": 349.6, "instructions": 694}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "nothing", "ns": 530.4}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "address translations", "ns": 435.0}
+{"experiment": "cancel after emptying the caches", "orders": 750000, "levels": 1000, "prepared": "data", "ns": 134.2}
+{"experiment": "mirror check", "orders": 1000000, "levels": 1000, "ns": 412.3}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "loop only", "ns": 0.2}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "find", "ns": 24.2}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "read order", "ns": 33.8}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "unlink index", "ns": 95.6}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "free index node", "ns": 228.6}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "unlink order", "ns": 243.7}
+{"experiment": "cancel steps", "orders": 1000000, "levels": 1000, "up_to": "free order node", "ns": 408.3}
+{"experiment": "erased levels", "orders": 1000000, "levels": 1000, "per_1000_cancels": 0.00}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "nothing", "ns": 125.4, "instructions": 142}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "atomic addition", "ns": 130.6, "instructions": 148}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "memory barrier", "ns": 128.6, "instructions": 144}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "50 simple instructions", "ns": 156.7, "instructions": 242}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "100 simple instructions", "ns": 225.1, "instructions": 342}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "250 simple instructions", "ns": 429.8, "instructions": 642}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "allocate and free another block", "ns": 409.2, "instructions": 776}
+{"experiment": "cancel without free", "orders": 1000000, "levels": 1000, "instead": "the real free", "ns": 402.2, "instructions": 700}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "nothing", "ns": 578.8}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "address translations", "ns": 471.7}
+{"experiment": "cancel after emptying the caches", "orders": 1000000, "levels": 1000, "prepared": "data", "ns": 134.6}
+{"experiment": "mirror check", "orders": 100000, "levels": 25000, "ns": 111.8}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "loop only", "ns": 0.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "find", "ns": 6.9}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "read order", "ns": 10.0}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "unlink index", "ns": 23.6}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "free index node", "ns": 45.8}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "unlink order", "ns": 90.3}
+{"experiment": "cancel steps", "orders": 100000, "levels": 25000, "up_to": "free order node", "ns": 108.4}
+{"experiment": "erased levels", "orders": 100000, "levels": 25000, "per_1000_cancels": 216.72}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "nothing", "ns": 68.1, "instructions": 239}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "atomic addition", "ns": 68.9, "instructions": 246}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "memory barrier", "ns": 68.6, "instructions": 242}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "50 simple instructions", "ns": 72.6, "instructions": 339}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "100 simple instructions", "ns": 84.0, "instructions": 440}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "250 simple instructions", "ns": 113.4, "instructions": 740}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "allocate and free another block", "ns": 108.4, "instructions": 876}
+{"experiment": "cancel without free", "orders": 100000, "levels": 25000, "instead": "the real free", "ns": 105.1, "instructions": 699}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "nothing", "ns": 686.2}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "address translations", "ns": 661.7}
+{"experiment": "cancel after emptying the caches", "orders": 100000, "levels": 25000, "prepared": "data", "ns": 417.9}

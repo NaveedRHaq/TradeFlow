@@ -1,0 +1,66 @@
+{"experiment": "latency by size", "kilobytes": 64, "ns": 0.67}
+{"experiment": "latency by size", "kilobytes": 128, "ns": 0.67}
+{"experiment": "latency by size", "kilobytes": 256, "ns": 5.99}
+{"experiment": "latency by size", "kilobytes": 1024, "ns": 6.14}
+{"experiment": "latency by size", "kilobytes": 4096, "ns": 7.42}
+{"experiment": "latency by size", "kilobytes": 8192, "ns": 7.81}
+{"experiment": "latency by size", "kilobytes": 12288, "ns": 13.22}
+{"experiment": "latency by size", "kilobytes": 16384, "ns": 18.08}
+{"experiment": "latency by size", "kilobytes": 24576, "ns": 40.41}
+{"experiment": "latency by size", "kilobytes": 32768, "ns": 69.22}
+{"experiment": "latency by size", "kilobytes": 65536, "ns": 110.73}
+{"experiment": "latency by size", "kilobytes": 131072, "ns": 117.14}
+{"experiment": "latency by size", "kilobytes": 262144, "ns": 120.14}
+{"experiment": "latency by pages", "lines": 128, "ns_close": 0.67, "ns_one_per_page": 0.67}
+{"experiment": "latency by pages", "lines": 256, "ns_close": 0.69, "ns_one_per_page": 2.02}
+{"experiment": "latency by pages", "lines": 512, "ns_close": 0.67, "ns_one_per_page": 2.37}
+{"experiment": "latency by pages", "lines": 1024, "ns_close": 0.67, "ns_one_per_page": 3.68}
+{"experiment": "latency by pages", "lines": 2048, "ns_close": 5.99, "ns_one_per_page": 6.11}
+{"experiment": "latency by pages", "lines": 3072, "ns_close": 6.06, "ns_one_per_page": 6.96}
+{"experiment": "latency by pages", "lines": 4096, "ns_close": 6.07, "ns_one_per_page": 14.48}
+{"experiment": "latency by pages", "lines": 8192, "ns_close": 6.13, "ns_one_per_page": 15.03}
+{"experiment": "latency by pages", "lines": 16384, "ns_close": 6.15, "ns_one_per_page": 15.68}
+{"experiment": "latency by size", "kilobytes": 64, "ns": 0.70}
+{"experiment": "latency by size", "kilobytes": 128, "ns": 0.72}
+{"experiment": "latency by size", "kilobytes": 256, "ns": 6.22}
+{"experiment": "latency by size", "kilobytes": 1024, "ns": 6.28}
+{"experiment": "latency by size", "kilobytes": 4096, "ns": 7.39}
+{"experiment": "latency by size", "kilobytes": 8192, "ns": 8.29}
+{"experiment": "latency by size", "kilobytes": 12288, "ns": 10.61}
+{"experiment": "latency by size", "kilobytes": 16384, "ns": 18.71}
+{"experiment": "latency by size", "kilobytes": 24576, "ns": 40.68}
+{"experiment": "latency by size", "kilobytes": 32768, "ns": 64.42}
+{"experiment": "latency by size", "kilobytes": 65536, "ns": 111.71}
+{"experiment": "latency by size", "kilobytes": 131072, "ns": 118.99}
+{"experiment": "latency by size", "kilobytes": 262144, "ns": 119.25}
+{"experiment": "latency by pages", "lines": 128, "ns_close": 0.67, "ns_one_per_page": 0.67}
+{"experiment": "latency by pages", "lines": 256, "ns_close": 0.67, "ns_one_per_page": 2.01}
+{"experiment": "latency by pages", "lines": 512, "ns_close": 0.67, "ns_one_per_page": 2.42}
+{"experiment": "latency by pages", "lines": 1024, "ns_close": 0.67, "ns_one_per_page": 3.59}
+{"experiment": "latency by pages", "lines": 2048, "ns_close": 5.86, "ns_one_per_page": 6.03}
+{"experiment": "latency by pages", "lines": 3072, "ns_close": 5.98, "ns_one_per_page": 6.98}
+{"experiment": "latency by pages", "lines": 4096, "ns_close": 6.05, "ns_one_per_page": 14.45}
+{"experiment": "latency by pages", "lines": 8192, "ns_close": 6.13, "ns_one_per_page": 14.83}
+{"experiment": "latency by pages", "lines": 16384, "ns_close": 6.05, "ns_one_per_page": 15.16}
+{"experiment": "latency by size", "kilobytes": 64, "ns": 0.70}
+{"experiment": "latency by size", "kilobytes": 128, "ns": 0.71}
+{"experiment": "latency by size", "kilobytes": 256, "ns": 6.18}
+{"experiment": "latency by size", "kilobytes": 1024, "ns": 6.01}
+{"experiment": "latency by size", "kilobytes": 4096, "ns": 7.19}
+{"experiment": "latency by size", "kilobytes": 8192, "ns": 8.17}
+{"experiment": "latency by size", "kilobytes": 12288, "ns": 15.25}
+{"experiment": "latency by size", "kilobytes": 16384, "ns": 23.31}
+{"experiment": "latency by size", "kilobytes": 24576, "ns": 79.34}
+{"experiment": "latency by size", "kilobytes": 32768, "ns": 101.28}
+{"experiment": "latency by size", "kilobytes": 65536, "ns": 112.47}
+{"experiment": "latency by size", "kilobytes": 131072, "ns": 118.04}
+{"experiment": "latency by size", "kilobytes": 262144, "ns": 121.09}
+{"experiment": "latency by pages", "lines": 128, "ns_close": 0.68, "ns_one_per_page": 0.67}
+{"experiment": "latency by pages", "lines": 256, "ns_close": 0.67, "ns_one_per_page": 2.06}
+{"experiment": "latency by pages", "lines": 512, "ns_close": 0.68, "ns_one_per_page": 2.51}
+{"experiment": "latency by pages", "lines": 1024, "ns_close": 0.69, "ns_one_per_page": 3.81}
+{"experiment": "latency by pages", "lines": 2048, "ns_close": 6.20, "ns_one_per_page": 6.75}
+{"experiment": "latency by pages", "lines": 3072, "ns_close": 6.06, "ns_one_per_page": 7.35}
+{"experiment": "latency by pages", "lines": 4096, "ns_close": 6.21, "ns_one_per_page": 14.68}
+{"experiment": "latency by pages", "lines": 8192, "ns_close": 6.07, "ns_one_per_page": 14.84}
+{"experiment": "latency by pages", "lines": 16384, "ns_close": 6.09, "ns_one_per_page": 15.23}
