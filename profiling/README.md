@@ -122,6 +122,14 @@ timeline of Instruments.
 stop in between. `cancel_steps` first prints a "mirror check", the time of complete cancels. If
 that is far from `cancel_profile`, do not trust the steps.
 
+The "without free" rows put the nodes aside with `extract` and `splice` instead of `erase`.
+Those calls run different instructions from a normal cancel, so 402 ns against 126 ns shows
+room for improvement. It is not an exact allocator cost.
+
+After the caches are emptied, `cancel_steps` either does nothing or loads the data of the next
+cancels. Both rows only read memory the book owns. The share of the TLB rests only on the
+page-table walk counters.
+
 **Allocations are counted by replacing `operator new`** in the programs that need it. This
 includes the engine, without changing it.
 

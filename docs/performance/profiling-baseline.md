@@ -14,9 +14,11 @@ Every claim has one of these labels:
 
 1. **Cancels get slower because the CPU waits for memory, not because it does more work.** From
    100,000 to 1,000,000 orders, a cancel needs 16% more instructions but 6 times as many cycles.
-2. **Freeing the two nodes of an order is the most expensive part.** At 1,000,000 orders a cancel
-   takes 402 ns, and 126 ns without the two frees. The frees do not wait much themselves. Their
-   instructions keep the CPU from waiting for several cancels at the same time.
+2. **A cancel is much slower with the two frees than without them.** At 1,000,000 orders a
+   complete cancel takes 402 ns. A cancel that puts the nodes aside with `extract` and `splice`
+   instead of `erase` takes 126 ns. Those paths run different instructions, so 126 ns is not an
+   exact allocator cost. The gap shows room for improvement. The extra instructions keep the CPU
+   from overlapping the memory waits of several cancels.
 3. **Hash collisions, load factor and price-level removal are not the reason.**
 4. **Snapshots get faster with more levels because the lists get shorter.** The CPU can then
    start on the next lists while it still waits for the current one.
@@ -126,8 +128,11 @@ only about 280 instructions, which should take far less than 100 ns.
 
 ### Why the frees are so expensive
 
-The next experiment cancels completely, but puts the memory aside and frees it after the clock
-has stopped. Something else runs in the place of each free. **Measured:**
+The next experiment still finds the order and updates the level, but it does not free the two
+nodes during the timed part. Instead of `erase`, it uses `extract` for the hash node and
+`splice` for the list node, then does something else in the place of each free. Those calls
+are not the same instructions as a normal cancel, so the "nothing" row is not the time of a
+cancel that only skipped the allocator. **Measured:**
 
 | In the place of each free | 100K | 1M | Instructions per cancel |
 |---|---|---|---|
@@ -171,17 +176,21 @@ with 1M 125 MB.
 
 **Conclusion:** the slowdown between 100K and 500K orders is mostly the book outgrowing the L2 cache.
 
-The TLB adds to it from 500K orders. Before each group of 100 cancels, the caches were emptied, and
-then nothing, the address translations or the data was loaded again. **Measured**, ns:
+Before each group of 100 cancels, the caches were emptied, and then nothing or the data was
+loaded again. Both rows only read memory that the book owns. **Measured**, ns:
 
 | Loaded before | 100K | 300K | 500K | 750K | 1M |
 |---|---|---|---|---|---|
 | Nothing | 388 | 446 | 493 | 530 | 579 |
-| Address translations | 375 | 409 | 432 | 433 | 472 |
 | The data | 103 | 122 | 129 | 134 | 135 |
 
-With the data in the cache, a cancel at 1M is almost as fast as at 100K. Translations alone
-save 107 of 579 ns at 1M.
+With the data in the cache, a cancel at 1M is almost as fast as at 100K. This experiment does
+not separate the TLB from the rest of the cache.
+
+The TLB adds to the waiting from 500K orders. That share rests only on the page-table walk
+counters: 0.01 walks per cancel at 100K, 1.3 at 500K, and 3.7 at 1M. An earlier "address
+translations" row loaded pages by reading 8 KB away from a book object. That read was undefined
+behaviour and has been removed, so those rows are withdrawn.
 
 ### Each suspect
 
@@ -192,10 +201,10 @@ save 107 of 579 ns at 1M.
 | `OrderEntry` and iterator | Small | About 10 ns at 1M |
 | Taking the hash node out | Medium | About 62 ns at 1M. It also needs the nodes before and after |
 | Taking the list node out | Small on its own | About 15 ns. The neighbours in the list are written |
-| Freeing memory | **Largest** | 402 ns with, 126 ns without |
+| Freeing memory | **Largest** | 402 ns with a real free, 126 ns with `extract`/`splice` and no free |
 | Price-level removal | **None here** | 0.00 to 0.16 levels removed per 1,000 cancels. With 25,000 levels: 218, and roughly 40 ns per cancel |
 | Cache misses | **Main cause of the waiting** | Counters and cache experiment |
-| TLB misses | Part of it from 500K | 3.7 page-table walks per cancel at 1M |
+| TLB misses | Part of it from 500K | Only the counters: 3.7 page-table walks per cancel at 1M |
 
 The steps overlap in the CPU, so these numbers do not add up exactly.
 
@@ -314,7 +323,7 @@ By time that could be saved at most, not by how easy it is.
 
 | | Bottleneck | Measured impact | How often |
 |---|---|---|---|
-| 1 | Freeing nodes during a cancel | 276 of 402 ns at 1M, 34 of 58 ns at 100K | Every cancel |
+| 1 | Freeing nodes during a cancel | 402 ns with a real free, 126 ns with `extract`/`splice` and no free, at 1M | Every cancel |
 | 2 | Scattered orders in snapshots | 97 instead of 4.7 ms at 1M, 871 instead of 256 µs at 100K | Every snapshot |
 | 3 | Scattered nodes in a cancel | 579 ns with empty caches, 135 ns with the data loaded, at 1M | Every cancel in a large book |
 | 4 | Growing trade history | Up to 6.4 ms for one order, and 0.8 µs for each new page | Once per doubling, every 683 trades |
@@ -330,8 +339,9 @@ For the worst single delay, 4 is first.
   beyond L2 follows from the size of the book and the measured waiting times.
 - **Instruction window.** No counter shows how full it is. It is the explanation that fits all rows
   of the experiment.
-- **Exact share of the TLB at 1M.** Between about 33 ns (3.7 walks of 9 ns) and 107 ns (cache
-  experiment). The second number covers 5 of about 7 places that a cancel uses.
+- **Exact share of the TLB at 1M.** The share rests only on the page-table walk counters:
+  3.7 walks per cancel. One walk on this Mac is about 9 ns in the latency experiment, so about
+  33 ns if the walks do not overlap. The cache experiment no longer estimates a TLB share.
 - **Why larger batches are faster.** Instructions fall too, from 767 to 592 per cancel. Perhaps the
   allocator works differently after many frees in a row.
 - **Snapshots are slower with 25,000 than with 5,000 levels.** Probably more work per level.
@@ -345,8 +355,8 @@ None of these is implemented. Change one at a time, and compare with this baseli
 
 | | Experiment | Expected effect | Complexity | Trade-offs |
 |---|---|---|---|---|
-| A | Reuse nodes through a free list or pool | Cancels: at most 402 to 126 ns at 1M. Less in reality, because recycling also costs instructions | Low to medium. A `std::pmr` pool changes only the container types, but may not be short enough. An own allocator is more work | Memory stays reserved after a peak. Pool and book must live equally long |
-| B | `reserve` in `getSnapshot` | About 55 µs at 100K orders | Low | The number of orders per side must be known. Counting first is another slow walk, so keep a counter |
+| A | Reuse nodes through a free list or pool | 402 ns against 126 ns at 1M shows room for improvement. It is not a promise of a 3.2x gain: the 126 ns row uses `extract` and `splice`, and a pool still costs instructions | Low to medium. A `std::pmr` pool changes only the container types, but may not be short enough. An own allocator is more work | Memory stays reserved after a peak. Pool and book must live equally long |
+| B | `reserve` in `getSnapshot` | About 55 µs at 100K orders | Low | Count the orders by adding `level.orders.size()` over the price levels. `std::list::size()` is O(1), so 1,000,000 orders on 1,000 levels need 1,000 visits. Benchmark that count before adding any stored counters |
 | C | Trade history in blocks of fixed size | No copying, so no 6.4 ms delay. New pages remain | Medium | `getTrades()` returns a vector today, so the interface changes |
 | D | Reserve the history and use its pages at the start | Removes both delays up to that size | Low | Uses the memory immediately, and moves the time to the start. Needs a maximum |
 | E | One node for index and order (intrusive list) | One free and fewer cache lines per cancel | High | Own list and hash code. Mistakes with pointers are easy, so the sanitizer tests matter |
@@ -392,8 +402,9 @@ build/profiling/profiling/cancel_profile 1000000 1000 3 20000
 
 The numbers of this document are in
 [`profiling/results/2026-12-28_2137_ac6801b/`](../../profiling/results/2026-12-28_2137_ac6801b/).
-`tables.md` has all depths and the spread. How to open and read the recordings is explained in
-[`profiling/README.md`](../../profiling/README.md).
+`tables.md` has all depths and the spread. The "address translations" rows in that folder came
+from the removed unsafe read and are withdrawn. How to open and read the recordings is explained
+in [`profiling/README.md`](../../profiling/README.md).
 
 **Limits.** One Mac, one compiler, three rounds. Differences below about 20% are not safe, because
 that is how far some rounds were apart. Before claiming an improvement, run the old and the new

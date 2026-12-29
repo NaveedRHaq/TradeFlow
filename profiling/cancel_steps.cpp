@@ -167,8 +167,11 @@ void measureSteps(CancelFlow<MirrorBook>& flow, std::size_t orders, std::size_t 
 // Why freeing memory is slow
 // --------------------------------------------------
 
-// Every row cancels completely, but puts the memory of the two nodes aside. In the
-// place of the two frees it does something else.
+// Every row still finds the order and updates the level, but puts the two nodes
+// aside with extract() and splice() instead of erase(), and frees them after the
+// clock has stopped. In the place of each free it does something else. extract()
+// and splice() are not the same instructions as erase(), so the gap to a real
+// cancel is not an exact allocator cost.
 enum class InsteadOfFree {
     Nothing, Atomic, Barrier, Instructions50, Instructions100, Instructions250, OtherBlock, RealFree
 };
@@ -203,6 +206,8 @@ void replaceFree() {
     }
 }
 
+// Uses extract() and splice() instead of erase(). The measured time is therefore
+// not the time of a normal cancel that only skipped the two frees.
 template <InsteadOfFree instead>
 __attribute__((noinline)) void cancelWithoutFree(MirrorBook& book, const std::vector<OrderId>& ids,
                                                  Unfinished& unfinished) {
@@ -264,8 +269,8 @@ void measureFree(CancelFlow<MirrorBook>& flow, std::size_t orders, std::size_t l
 // The same cancels with the data in different places
 // --------------------------------------------------
 
-enum class Prepare { Nothing, Pages, Lines };
-constexpr std::array<const char*, 3> prepareNames{"nothing", "address translations", "data"};
+enum class Prepare { Nothing, Lines };
+constexpr std::array<const char*, 2> prepareNames{"nothing", "data"};
 
 using Address = const volatile char*;
 
@@ -295,15 +300,6 @@ void emptyCaches() {
     keep(other.data());
 }
 
-// Reads another cache line of the same 16 KB page: the address translation gets ready,
-// the data does not. That line lies outside the object on purpose, which
-// AddressSanitizer would report. The page itself is in use, so the read is safe.
-__attribute__((no_sanitize("address"))) void readSamePage(Address place) {
-    const auto number = reinterpret_cast<std::uintptr_t>(place) ^ 8'192;
-    const char value = *reinterpret_cast<Address>(number);
-    keep(value);
-}
-
 void measurePlaces(CancelFlow<MirrorBook>& flow, std::size_t orders, std::size_t levels) {
     constexpr std::size_t batchSize = 100;  // few enough for all places to fit in the caches
     constexpr std::size_t rounds = 100;
@@ -320,9 +316,8 @@ void measurePlaces(CancelFlow<MirrorBook>& flow, std::size_t orders, std::size_t
             }
             emptyCaches();
 
-            if (static_cast<Prepare>(prepare) == Prepare::Pages) {
-                for (const Address place : places) readSamePage(place);
-            } else if (static_cast<Prepare>(prepare) == Prepare::Lines) {
+            // Only memory the book owns is read.
+            if (static_cast<Prepare>(prepare) == Prepare::Lines) {
                 for (const Address place : places) keep(*place);
                 for (const OrderId id : ids) keep(flow.book().orders.contains(id));
             }

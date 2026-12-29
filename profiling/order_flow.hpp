@@ -63,6 +63,7 @@ public:
 
     // Chooses random orders. The caller has to cancel them.
     std::vector<tradeflow::Order> choose(std::size_t count) {
+        require(count <= live_.size(), "cannot choose more orders than are live");
         std::vector<tradeflow::Order> chosen;
         chosen.reserve(count);
         for (std::size_t i = 0; i < count; ++i) {
